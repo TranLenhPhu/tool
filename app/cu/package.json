@@ -1,0 +1,39 @@
+{
+  "name": "capcut-automation-ultimate",
+  "version": "1.0.2",
+  "description": "CapCut Automation Tool by MegaShoeb - Ultimate Edition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "package-win": "electron-packager . \"CapCut Automation by MegaShoeb\" --overwrite --platform=win32 --arch=x64 --out=release-builds --prune=true",
+    "package-mac": "electron-packager . \"CapCut Automation by MegaShoeb\" --overwrite --platform=darwin --arch=x64,arm64 --out=release-builds --prune=true"
+  },
+  "build": {
+    "appId": "com.megashoeb.capcutautomation",
+    "productName": "CapCut Automation by MegaShoeb",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.icns"
+    }
+  },
+  "keywords": [
+    "CapCut",
+    "Automation",
+    "Electron"
+  ],
+  "author": "MegaShoeb",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^41.9.0",
+    "electron-builder": "^26.7.0",
+    "electron-packager": "^17.1.2"
+  }
+}

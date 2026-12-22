@@ -1,0 +1,231 @@
+# CapCut Automation Pro - Mac Build Guide
+# ========================================
+# Follow these steps EXACTLY in order.
+# Copy-paste each command into Terminal.
+
+
+# ==========================================
+# STEP 1: Install Node.js (One Time Only)
+# ==========================================
+
+# Go to this website and download the LTS version:
+# https://nodejs.org/
+#
+# Open the downloaded .pkg file and install it.
+# After install, close and reopen Terminal.
+#
+# To verify Node.js installed correctly, run:
+
+node --version
+
+# You should see something like: v20.x.x
+# If you see "command not found", restart your Mac and try again.
+
+
+# ==========================================
+# STEP 2: Create a Folder and Get the Code
+# ==========================================
+
+# Open Terminal (Spotlight > type "Terminal" > Enter)
+
+# Go to Downloads folder
+cd ~/Downloads
+
+# Create a new folder
+mkdir CapCutAutomation
+
+# Go inside the folder
+cd CapCutAutomation
+
+# Download the code from GitHub
+git clone https://github.com/megashoeb/capcut-automation-pro.git .
+
+# IMPORTANT: The dot (.) at the end means "download into current folder"
+# Don't miss it!
+
+
+# ==========================================
+# STEP 3: Install Dependencies
+# ==========================================
+
+# This downloads everything the app needs to run.
+# Run this command (it will take 1-2 minutes):
+
+npm install
+
+# Wait until it finishes. You'll see the cursor blinking again.
+
+
+# ==========================================
+# STEP 4: Build the .app File
+# ==========================================
+
+# This creates the standalone Mac app.
+# Run this command (it will take 2-5 minutes):
+
+npm run package-mac
+
+# When it's done, you'll see a "release-builds" folder inside CapCutAutomation.
+
+
+# ==========================================
+# STEP 5: Find Your .app File
+# ==========================================
+
+# Open Finder and go to:
+# Downloads > CapCutAutomation > release-builds
+#
+# You'll see two folders:
+#
+#   CapCut Automation by MegaShoeb-darwin-arm64/
+#     -> CapCut Automation by MegaShoeb.app    (For Apple Silicon: M1, M2, M3, M4)
+#
+#   CapCut Automation by MegaShoeb-darwin-x64/
+#     -> CapCut Automation by MegaShoeb.app    (For Intel Macs)
+#
+# Which one do you need?
+# Click Apple logo (top-left) > About This Mac
+#   - If it says "Apple M1" or "Apple M2" etc = use arm64 folder
+#   - If it says "Intel" = use x64 folder
+
+
+# ==========================================
+# STEP 6: Install the App
+# ==========================================
+
+# 1. Open the correct folder from Step 5
+# 2. Drag "CapCut Automation by MegaShoeb.app" into your Applications folder
+# 3. Done! Open it from Applications or Launchpad.
+
+
+# ==========================================
+# FIX: "App is damaged" or "Cannot be opened"
+# ==========================================
+
+# This happens because the app is not signed with Apple Developer certificate.
+# It's normal for self-built apps. Here's how to fix:
+
+# METHOD 1 (Try this first):
+# 1. Go to Applications
+# 2. Right-click (or Control-click) on "CapCut Automation by MegaShoeb"
+# 3. Click "Open"
+# 4. A warning popup appears - click "Open" again
+# 5. Done! Next time it will open normally.
+
+# METHOD 2 (If Method 1 doesn't work):
+# Open Terminal and run this:
+
+xattr -cr /Applications/CapCut\ Automation\ by\ MegaShoeb.app
+
+# Now open the app normally. It should work.
+
+# METHOD 3 (If nothing works):
+# Open Terminal and run:
+
+sudo spctl --master-disable
+
+# This disables Gatekeeper temporarily.
+# Open the app once, then re-enable Gatekeeper:
+
+sudo spctl --master-enable
+
+
+# ==========================================
+# HOW TO SHARE THE APP WITH OTHERS
+# ==========================================
+
+# IMPORTANT: DO NOT send the .app file directly.
+# It WILL break! Always zip it first.
+#
+# 1. In Finder, right-click the .app file
+# 2. Click "Compress CapCut Automation by MegaShoeb"
+# 3. A .zip file is created
+# 4. Send this .zip file (email, Google Drive, AirDrop, etc.)
+#
+# The other person just needs to:
+# 1. Unzip the file
+# 2. Drag the .app to Applications
+# 3. Right-click > Open (first time only, for the Gatekeeper warning)
+# 4. Done! They do NOT need Node.js installed.
+
+
+# ==========================================
+# HOW TO UPDATE TO A NEW VERSION
+# ==========================================
+
+# Open Terminal and run these commands:
+
+cd ~/Downloads/CapCutAutomation
+
+git pull origin master
+
+npm install
+
+npm run package-mac
+
+# This rebuilds the app with the latest code.
+# Go to release-builds/ and drag the new .app to Applications.
+# Replace the old one when asked.
+
+
+# ==========================================
+# ALTERNATIVE: Build .dmg Installer
+# ==========================================
+
+# A .dmg is the standard Mac installer format.
+# More professional than a raw .app file.
+
+cd ~/Downloads/CapCutAutomation
+
+npm run dist
+
+# Output will be in the "dist" folder:
+# Downloads > CapCutAutomation > dist > CapCut Automation by MegaShoeb-x.x.x.dmg
+#
+# Share this .dmg file. The other person opens it and drags app to Applications.
+
+
+# ==========================================
+# ADDING A CUSTOM APP ICON
+# ==========================================
+
+# 1. Create a 1024x1024 PNG image for your icon
+# 2. Convert it to .icns format:
+#    - Go to https://cloudconvert.com/png-to-icns
+#    - Upload your PNG, download the .icns file
+# 3. Rename it to "icon.icns"
+# 4. Put it in the CapCutAutomation folder (next to package.json)
+# 5. Rebuild:
+
+npm run package-mac
+
+# The new icon will show on the app.
+
+
+# ==========================================
+# QUICK REFERENCE - ALL COMMANDS
+# ==========================================
+
+# First time setup:
+#   cd ~/Downloads
+#   mkdir CapCutAutomation
+#   cd CapCutAutomation
+#   git clone https://github.com/megashoeb/capcut-automation-pro.git .
+#   npm install
+#   npm run package-mac
+
+# Update to latest version:
+#   cd ~/Downloads/CapCutAutomation
+#   git pull origin master
+#   npm install
+#   npm run package-mac
+
+# Run without building (dev mode):
+#   cd ~/Downloads/CapCutAutomation
+#   npm start
+
+# Build .dmg installer:
+#   npm run dist
+
+# Build Windows .exe (only works on Windows):
+#   npm run package-win

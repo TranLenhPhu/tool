@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CapCut Automation Pro | MegaShoeb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.ai33.pro; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' https: blob:; img-src 'self' data:;">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="random-backgrounds.css">
+</head>
+
+<body>
+  <!-- Background Effects -->
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-secondary"></div>
+
+  <!-- Premium Header -->
+  <header class="premium-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">CapCut Automation<span class="brand-badge">PRO</span></h1>
+          <span class="brand-subtitle">by MegaShoeb</span>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <span class="version-badge" id="versionBadge">v1.0.0</span>
+        <button class="nav-btn" onclick="manualSelectFolder()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Browse Projects</span>
+        </button>
+        <button class="nav-btn primary" onclick="promptApiKey()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          <span>API Key</span>
+        </button>
+        <button class="nav-btn" onclick="checkForUpdate()" id="updateBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2v6h-6"></path>
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+            <path d="M3 22v-6h6"></path>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+          </svg>
+          <span>Check Update</span>
+        </button>
+        <button class="nav-btn" onclick="restartApp()" title="Restart App">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>Restart</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+
+    <!-- Left Sidebar - Project Setup -->
+    <aside class="sidebar left-sidebar">
+      <!-- Project Selection Card -->
+      <div class="glass-card" style="position: relative;">
+        <div class="card-header">
+          <div class="step-badge">1</div>
+          <h3 class="card-title">Project Selection</h3>
+        </div>
+        <div class="card-body">
+          <div class="input-group">
+            <label class="input-label">
+              <span>Select CapCut Project</span>
+            </label>
+            <div class="select-wrapper">
+              <select class="premium-select" id="projectSelect">
+                <option value="">Loading projects...</option>
+              </select>
+            </div>
+            <span class="input-hint">Choose a project to automate</span>
+          </div>
+
+          <div id="projectInfo" class="project-preview" style="display: none;">
+            <div class="stats-container dark">
+              <div class="stats-header">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                <span>Project Overview</span>
+              </div>
+              <div class="stats-grid compact">
+                <div class="stat-card">
+                  <span class="stat-value gradient-text" id="videoTrackCount">-</span>
+                  <span class="stat-label">Video Tracks</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value gradient-text" id="audioTrackCount">-</span>
+                  <span class="stat-label">Audio Tracks</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value gradient-text" id="textTrackCount">-</span>
+                  <span class="stat-label">Text Layers</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value gradient-text" id="totalClips">-</span>
+                  <span class="stat-label">Total Clips</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="noProjectState" class="empty-state compact">
+            <div class="empty-icon pulse">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <span class="empty-title">Select a Project</span>
+            <span class="empty-subtitle">Choose from dropdown above</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SRT Input Card -->
+      <div class="glass-card" style="position: relative;">
+        <div class="card-header">
+          <div class="step-badge">2</div>
+          <h3 class="card-title">SRT Timing Input</h3>
+        </div>
+        <div class="card-body">
+          <!-- Tab Buttons -->
+          <div class="srt-tabs">
+            <button class="srt-tab-btn active" onclick="switchTab('upload')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+              </svg>
+              Upload File
+            </button>
+            <button class="srt-tab-btn" onclick="switchTab('paste')">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              </svg>
+              Paste Text
+            </button>
+          </div>
+
+          <!-- Upload Tab -->
+          <div id="uploadTab" class="tab-content active">
+            <div class="file-dropzone" onclick="document.getElementById('srtFile').click()">
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <span class="dropzone-title">Click to upload SRT</span>
+              <span class="dropzone-subtitle">.srt files only</span>
+              <input type="file" id="srtFile" accept=".srt" style="display: none;">
+            </div>
+          </div>
+
+          <!-- Paste Tab -->
+          <div id="pasteTab" class="tab-content">
+            <div class="textarea-wrapper">
+              <textarea class="premium-textarea" id="srtTextarea" oninput="updateSrtGapButton()" placeholder="Paste SRT content here...
+
+Example:
+1
+00:00:01,000 --> 00:00:04,000
+Subtitle text here"></textarea>
+            </div>
+            <button class="btn-gradient btn-block btn-sm" onclick="parsePastedSRT()">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 11 12 14 22 4"></polyline>
+              </svg>
+              Parse SRT
+            </button>
+          </div>
+
+          <div id="srtStatus" class="status-area"></div>
+
+          <!-- Gap Fix: snaps each line's end onto the next line's start so there
+               are no gaps between subtitles. Lives OUTSIDE the tabs so it shows
+               whether the SRT was uploaded as a file OR pasted. Works off the
+               parsed entries, and stays disabled/blurred unless gaps exist —
+               purely optional. -->
+          <button class="btn-outline btn-block btn-sm srt-gap-btn" id="srtGapFixBtn"
+                  onclick="fixSrtGaps()" disabled
+                  title="No gaps to fix">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3"></path>
+              <path d="M16 7h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3"></path>
+              <line x1="12" y1="10" x2="12" y2="14"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <span id="srtGapFixLabel">Fix SRT Gaps</span>
+          </button>
+          <small class="srt-gap-hint" id="srtGapHint"></small>
+
+          <!-- Count Status Card -->
+          <div class="count-status-card" id="countStatusCard" style="display:none;">
+            <div class="status-header">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                </path>
+              </svg>
+              Count Status
+            </div>
+
+            <div class="status-counts">
+              <div class="count-item">
+                <span class="count-label">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                  Clips
+                </span>
+                <strong id="clipCount">0</strong>
+              </div>
+              <div class="count-item">
+                <span class="count-label">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  SRT Entries
+                </span>
+                <strong id="srtCount">0</strong>
+              </div>
+            </div>
+
+            <div class="status-result" id="statusResult">
+              <!-- Dynamic status message here -->
+            </div>
+
+            <!-- SRT Smart Mapper Toggle -->
+            <div class="smart-mapper-toggle" id="smartMapperSection" style="display:none;">
+              <div class="smart-mapper-row">
+                <div class="smart-mapper-info">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                  </svg>
+                  <span class="smart-mapper-label">SRT Smart Mapper</span>
+                </div>
+                <label class="premium-toggle mini">
+                  <input type="checkbox" id="srtSmartMapperToggle" onchange="onSmartMapperToggle()">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <small class="smart-mapper-desc" id="smartMapperDesc">Auto-fix clip/SRT mismatch</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Content - Features -->
+    <section class="main-content">
+      <div class="glass-card feature-section random-frames-card">
+        <div class="section-header premium">
+          <div class="section-title-group">
+            <div class="step-badge large">PNG</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Khung ảnh ngẫu nhiên</h2>
+              <span class="section-subtitle">Tự gán một khung cho mỗi clip video theo đúng thời lượng</span>
+            </div>
+          </div>
+        </div>
+        <div class="section-body" id="randomFramesSettings">
+          <div class="input-group">
+            <label class="input-label" for="randomFramesRateInput">Tỷ lệ rải clip video · <output id="randomFramesRateValue" for="randomFramesRateInput randomFramesRate">100%</output></label>
+            <input class="premium-input" id="randomFramesRateInput" type="text" inputmode="decimal" value="100" aria-describedby="randomFramesRateHint" style="max-width:10rem" placeholder="Nhập %">
+            <input id="randomFramesRate" type="range" aria-label="Thanh trượt tỷ lệ rải" min="0" max="100" step="0.01" value="100" style="width:100%;accent-color:var(--primary-500)">
+            <span class="input-hint" id="randomFramesRateHint">Tự nhập từ 0 đến 100, ví dụ 37,5 hoặc 37.5. Ảnh tĩnh luôn được bỏ qua.</span>
+          </div>
+          <div class="input-group">
+            <button class="btn-outline" id="chooseRandomFrames" type="button" disabled>Chọn nhiều khung PNG</button>
+            <span class="input-hint">Chọn nhiều tệp cùng lúc. Khung chỉ được gán vào clip video, ảnh tĩnh được bỏ qua.</span>
+            <div class="random-frames-files" id="randomFramesFiles"></div>
+          </div>
+          <div class="random-frames-actions">
+            <button class="btn-success-gradient" id="saveRandomFrames" type="button" disabled>Lưu vào CapCut</button>
+          </div>
+          <div id="randomFramesStatus" class="random-frames-status" aria-live="polite">Chọn dự án CapCut trước.</div>
+          <details id="randomFramesPreview" hidden><summary>Xem vị trí đã tạo</summary><div id="randomFramesPlacements" class="random-frames-files"></div></details>
+        </div>
+      </div>
+
+      <div class="glass-card feature-section">
+        <div class="section-header premium"><div class="section-title-group">
+          <div class="step-badge large">BG</div><div class="section-title-content">
+            <h2 class="section-title">Video nền ngẫu nhiên</h2>
+            <span class="section-subtitle">Chuyển clip lên một track, đặt nền vào vị trí cũ</span>
+          </div>
+        </div></div>
+        <div class="section-body">
+          <div class="input-group">
+            <label class="input-label" for="bgTargetTrack">Track video đích</label>
+            <select class="premium-select" id="bgTargetTrack"><option value="">Chọn track video</option></select>
+            <button class="btn-outline" type="button" id="bgRescan">Kiểm tra lại clip</button>
+          </div>
+          <div class="input-group">
+            <label class="bg-confirm"><input type="checkbox" id="bgUseExisting"> Dùng nền có sẵn bên dưới, chỉ thu nhỏ clip</label>
+            <span class="input-hint">Chế độ này không tạo nền mới. Nếu bên dưới trống, vùng lộ ra sẽ bị đen.</span>
+            <button class="btn-outline" type="button" id="bgChooseVideos" disabled>Chọn nhiều video nền</button>
+            <div class="random-frames-status" id="bgSelectedVideos">Chưa chọn video nền.</div>
+          </div>
+          <div class="input-group">
+            <span class="input-hint">Tự chọn clip video Scale 100% không có cảnh báo từ tên nguồn. Phụ đề và các track riêng không ảnh hưởng. Kiểm tra chữ/logo trong hình video rồi bỏ chọn clip chưa che. Công cụ chưa tự nhận diện chữ/logo trong hình.</span>
+            <div class="random-frames-status" id="bgScanSummary"></div>
+            <label class="bg-confirm"><input type="checkbox" id="bgConfirmAll" disabled> Chọn tất cả clip không có cảnh báo</label>
+            <button class="btn-outline" type="button" id="bgClearSelection">Bỏ chọn tất cả</button>
+            <div class="random-frames-status" id="bgSelectedCount"></div>
+            <div id="bgCandidateList" class="bg-candidates"></div>
+          </div>
+          <div class="random-frames-actions">
+            <button class="btn-gradient" type="button" id="applyRandomBackgrounds" disabled>Thêm và lưu nền</button>
+            <button class="btn-success-gradient" type="button" id="bgSave" disabled>Lưu vào CapCut</button>
+          </div>
+          <div class="random-frames-status" id="bgFeatureStatus" aria-live="polite">Chọn dự án trước.</div>
+        </div>
+      </div>
+
+      <!-- English subtitle highlights: copies the selected project's existing English subtitles -->
+      <div class="glass-card feature-section audio-highlight-card">
+        <div class="section-header premium">
+          <div class="section-title-group">
+            <div class="step-badge large">EN</div>
+            <div class="section-title-content">
+              <h2 class="section-title">English Subtitle Highlights</h2>
+              <span class="section-subtitle">Only explicit time or location markers · At most one every 2 minutes</span>
+            </div>
+          </div>
+          <span class="audio-highlight-status ready">Time/place only</span>
+        </div>
+        <div class="section-body">
+          <div class="audio-highlight-settings">
+            <div class="audio-highlight-source" id="audioHighlightSourceInfo">
+              Select a CapCut project to read its existing English subtitles.
+            </div>
+            <button class="btn-gradient btn-block" id="analyzeAudioHighlightsBtn" type="button" disabled>Find Time and Location Markers</button>
+          </div>
+          <div class="audio-highlight-review" id="audioHighlightReview" style="display:none;">
+            <div class="audio-highlight-review-head">
+              <div>
+                <h3>Review Time and Location Markers</h3>
+                <p id="audioHighlightReviewMeta">Review each item before applying.</p>
+              </div>
+              <span class="audio-highlight-count" id="audioHighlightCount">0 items</span>
+            </div>
+            <div id="audioHighlightList" class="audio-highlight-list"></div>
+            <div class="audio-highlight-actions">
+              <button class="btn-outline" id="discardAudioHighlightsBtn" type="button">Discard</button>
+              <button class="btn-success-gradient" id="applyAudioHighlightsBtn" type="button">Apply to CapCut Timeline</button>
+            </div>
+            <small class="input-hint">Scans the English subtitles and displays only explicit dates, years, ages, or locations found in them. Shows at most one marker per 2-minute interval; intervals without a marker are skipped.</small>
+          </div>
+          <div id="audioHighlightLog" class="audio-highlight-log" aria-live="polite"></div>
+        </div>
+      </div>
+      <!-- AI Tools Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header premium">
+          <div class="section-title-group">
+            <div class="step-badge large">3</div>
+            <div class="section-title-content">
+              <h2 class="section-title">AI Voice Tools</h2>
+              <span class="section-subtitle">Powered by ElevenLabs</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="aiToolsToggle" onchange="toggleFeature('aiTools')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+
+        <div class="section-body">
+          <div id="aiToolsPanel" style="display: none;">
+            <div id="apiKeyStatus" class="alert alert-warning" style="display: none;">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                </path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>API Key missing! Click "API Key" in header to set it.</span>
+            </div>
+
+            <!-- Modern AI Tools Navigation -->
+            <div class="ai-tools-nav">
+              <button class="ai-tool-btn active" id="tab-tts" onclick="switchAiTab('tts')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </div>
+                <span class="tool-name">Text to Speech</span>
+                <span class="tool-status">Active</span>
+              </button>
+
+              <button class="ai-tool-btn locked" id="tab-dubbing" onclick="trySwitchTab('dubbing')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </div>
+                <span class="tool-name">Dubbing</span>
+                <div class="lock-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </button>
+
+              <button class="ai-tool-btn locked" id="tab-stt" onclick="trySwitchTab('stt')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v14a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                    <path d="M8 22h8"></path>
+                  </svg>
+                </div>
+                <span class="tool-name">Speech to Text</span>
+                <div class="lock-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </button>
+
+              <button class="ai-tool-btn locked" id="tab-sfx" onclick="trySwitchTab('sfx')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                </div>
+                <span class="tool-name">Sound FX</span>
+                <div class="lock-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </button>
+
+              <button class="ai-tool-btn locked" id="tab-changer" onclick="trySwitchTab('changer')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                    <path d="M8 22h8"></path>
+                  </svg>
+                </div>
+                <span class="tool-name">Voice Changer</span>
+                <div class="lock-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </button>
+
+              <button class="ai-tool-btn locked" id="tab-isolate" onclick="trySwitchTab('isolate')">
+                <div class="tool-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </div>
+                <span class="tool-name">Voice Isolate</span>
+                <div class="lock-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+              </button>
+            </div>
+
+            <!-- TTS Tab -->
+            <div id="ttsTab" class="feature-tab-content active">
+              <div class="custom-voice-section">
+                <!-- Voice Selection Dropdown -->
+                <div class="input-group">
+                  <label class="input-label">Select Voice</label>
+                  <div class="input-group-flex">
+                    <div class="select-wrapper flex-1">
+                      <select class="premium-select" id="ttsVoiceSelect" onchange="onTTSVoiceSelect()">
+                        <option value="">Loading voices...</option>
+                      </select>
+                    </div>
+                    <button class="btn-icon" onclick="loadVoices()" title="Refresh Voices">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Shared Voices Browser -->
+                <button class="btn-outline btn-sm btn-block" onclick="toggleSharedVoices()" style="margin-bottom:0.5rem;">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  Browse Shared Voices
+                </button>
+                <div id="sharedVoicesPanel" style="display:none;">
+                  <div class="input-group-flex" style="margin-bottom:0.5rem;">
+                    <input type="text" class="premium-input flex-1" id="sharedVoicesSearch" placeholder="Search shared voices..." onkeydown="if(event.key==='Enter')searchSharedVoices()">
+                    <button class="btn-icon" onclick="searchSharedVoices()" title="Search">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="sharedVoicesList" class="shared-voices-list">
+                    <div class="empty-state minimal"><span>Search to browse community voices</span></div>
+                  </div>
+                </div>
+
+                <div class="feature-grid two-col" style="margin-top:0.5rem;">
+                  <div class="input-group">
+                    <label class="input-label">Manual Voice ID</label>
+                    <input type="text" class="premium-input" id="manualVoiceId" placeholder="Paste voice ID here...">
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Custom Voice Name</label>
+                    <div class="input-group-flex">
+                      <input type="text" class="premium-input" id="customVoiceName" placeholder="Name this voice...">
+                      <button class="btn-icon" onclick="saveFavoriteVoice()" title="Save to Favorites">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn-outline btn-sm" onclick="checkManualVoice()">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  Verify Voice ID
+                </button>
+
+                <div class="favorites-container" id="favoritesSection">
+                  <button class="btn-accordion" onclick="toggleFavorites()">
+                    <span class="accordion-left">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                        </path>
+                      </svg>
+                      My Favorites
+                    </span>
+                    <span class="badge" id="favCountBadge">0</span>
+                  </button>
+                  <div class="favorites-list" id="favoritesList" style="display: none;">
+                    <div class="empty-state minimal">
+                      <span>No favorites saved yet.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">Model</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="ttsModelSelect">
+                    <option value="eleven_turbo_v2_5" selected>Eleven Turbo v2.5</option>
+                    <option value="eleven_multilingual_v2">Eleven Multilingual v2</option>
+                    <option value="eleven_turbo_v2">Eleven Turbo v2</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">Text Prompt</label>
+                <div class="textarea-wrapper">
+                  <textarea class="premium-textarea" id="ttsText" placeholder="Enter text to convert to speech..."
+                    rows="3"></textarea>
+                </div>
+              </div>
+
+              <button class="btn-gradient btn-lg btn-block" onclick="runTTS()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                Generate Speech
+              </button>
+            </div>
+
+            <!-- Dubbing Tab -->
+            <div id="dubbingTab" class="feature-tab-content">
+              <div class="feature-grid">
+                <div class="input-group">
+                  <label class="input-label">Source Audio File</label>
+                  <div class="file-input-wrapper">
+                    <input type="file" class="premium-file-input" id="dubbingFile" accept=".mp3,.m4a,.wav">
+                    <div class="file-input-label">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                      </svg>
+                      <span>Choose file</span>
+                    </div>
+                  </div>
+                  <span class="input-hint">Max 20MB or 5 minutes</span>
+                </div>
+
+                <div class="input-group">
+                  <label class="input-label">Target Language</label>
+                  <div class="select-wrapper">
+                    <select class="premium-select" id="dubbingLang">
+                      <option value="en">English</option>
+                      <option value="es">Spanish</option>
+                      <option value="fr">French</option>
+                      <option value="de">German</option>
+                      <option value="it">Italian</option>
+                      <option value="pt">Portuguese</option>
+                      <option value="pl">Polish</option>
+                      <option value="hi">Hindi</option>
+                      <option value="ja">Japanese</option>
+                      <option value="ko">Korean</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <button class="btn-gradient btn-block" onclick="runDubbing()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                </svg>
+                Dub Audio
+              </button>
+            </div>
+
+            <!-- STT Tab -->
+            <div id="sttTab" class="feature-tab-content">
+              <div class="input-group">
+                <label class="input-label">Audio File</label>
+                <div class="file-input-wrapper">
+                  <input type="file" class="premium-file-input" id="sttFile"
+                    accept=".mp3,.aac,.aiff,.ogg,.opus,.wav,.webm,.flac,.m4a">
+                  <div class="file-input-label">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                    </svg>
+                    <span>Choose audio file</span>
+                  </div>
+                </div>
+                <span class="input-hint">Max 200MB supported formats</span>
+              </div>
+              <button class="btn-gradient btn-block" onclick="runSTT()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Transcribe Audio
+              </button>
+            </div>
+
+            <!-- SFX Tab -->
+            <div id="sfxTab" class="feature-tab-content">
+              <div class="input-group">
+                <label class="input-label">Sound Prompt</label>
+                <div class="textarea-wrapper">
+                  <textarea class="premium-textarea" id="sfxPrompt" placeholder="E.g. Thunder rolling with heavy rain"
+                    rows="2"></textarea>
+                </div>
+              </div>
+              <div class="feature-grid two-col">
+                <div class="input-group">
+                  <label class="input-label">Duration (seconds)</label>
+                  <input type="number" class="premium-input" id="sfxDuration" placeholder="Auto" min="0.5" max="30"
+                    step="0.5">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Prompt Influence</label>
+                  <input type="number" class="premium-input" id="sfxInfluence" value="0.3" min="0" max="1" step="0.1">
+                </div>
+              </div>
+              <button class="btn-gradient btn-block" onclick="runSFX()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                Generate SFX
+              </button>
+            </div>
+
+            <!-- Voice Changer Tab -->
+            <div id="changerTab" class="feature-tab-content">
+              <div class="feature-grid">
+                <div class="input-group">
+                  <label class="input-label">Source Audio</label>
+                  <div class="file-input-wrapper">
+                    <input type="file" class="premium-file-input" id="changerFile" accept=".mp3,.m4a,.wav">
+                    <div class="file-input-label">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      </svg>
+                      <span>Choose file</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Target Voice</label>
+                  <div class="input-group-flex">
+                    <div class="select-wrapper flex-1">
+                      <select class="premium-select" id="changerVoiceSelect">
+                        <option value="">Loading voices...</option>
+                      </select>
+                    </div>
+                    <button class="btn-icon" onclick="loadVoices()" title="Refresh Voices">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Voice Settings Sliders -->
+              <div class="voice-settings-group">
+                <div class="input-group">
+                  <label class="input-label">Stability <span class="slider-value" id="stabilityValue">0.50</span></label>
+                  <input type="range" class="premium-range" id="changerStability" min="0" max="1" step="0.05" value="0.5" oninput="document.getElementById('stabilityValue').textContent=parseFloat(this.value).toFixed(2)">
+                  <span class="input-hint">Lower = more expressive, Higher = more stable</span>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Similarity <span class="slider-value" id="similarityValue">0.75</span></label>
+                  <input type="range" class="premium-range" id="changerSimilarity" min="0" max="1" step="0.05" value="0.75" oninput="document.getElementById('similarityValue').textContent=parseFloat(this.value).toFixed(2)">
+                  <span class="input-hint">How closely to match the target voice</span>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Style <span class="slider-value" id="styleValue">0.20</span></label>
+                  <input type="range" class="premium-range" id="changerStyle" min="0" max="1" step="0.05" value="0.2" oninput="document.getElementById('styleValue').textContent=parseFloat(this.value).toFixed(2)">
+                  <span class="input-hint">Expressiveness of the voice (higher = more dramatic)</span>
+                </div>
+              </div>
+              <label class="checkbox-premium">
+                <input type="checkbox" id="changerSpeakerBoost" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-label">Speaker boost (quality enhancement)</span>
+              </label>
+              <label class="checkbox-premium">
+                <input type="checkbox" id="changerRemoveNoise">
+                <span class="checkmark"></span>
+                <span class="checkbox-label">Remove background noise</span>
+              </label>
+              <button class="btn-gradient btn-block" onclick="runVoiceChanger()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+                Transform Voice
+              </button>
+            </div>
+
+            <!-- Voice Isolate Tab -->
+            <div id="isolateTab" class="feature-tab-content">
+              <div class="input-group">
+                <label class="input-label">Audio File</label>
+                <div class="file-input-wrapper">
+                  <input type="file" class="premium-file-input" id="isolateFile" accept=".mp3,.m4a,.wav">
+                  <div class="file-input-label">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                    </svg>
+                    <span>Choose audio file</span>
+                  </div>
+                </div>
+                <span class="input-hint">Max 300MB, up to 5 hours</span>
+              </div>
+              <button class="btn-gradient btn-block" onclick="runVoiceIsolate()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                Isolate Voice
+              </button>
+            </div>
+
+            <!-- Results Area -->
+            <div id="aiResultsArea" class="results-panel" style="display: none;">
+              <div class="results-header">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 11 12 14 22 4"></polyline>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <span>Generation Result</span>
+              </div>
+              <div class="results-body" id="aiResultContent"></div>
+            </div>
+          </div>
+
+          <div id="aiToolsDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                <path d="M8.5 8.5v.01"></path>
+                <path d="M16 15.5v.01"></path>
+                <path d="M12 12v.01"></path>
+              </svg>
+            </div>
+            <span class="empty-title">AI Tools Disabled</span>
+            <span class="empty-subtitle">Enable AI tools to configure advanced settings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animations Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">4</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Cinematic Animations</h2>
+              <span class="section-subtitle">Auto-apply effects to video clips</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="cinematicToggle" onchange="toggleFeature('cinematic')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div class="input-group">
+            <label class="input-label">Main Video Layer</label>
+            <div class="select-wrapper">
+              <select class="premium-select" id="mainVideoTrackSelect" onchange="onMainVideoTrackChange()">
+                <option value="">Auto (first video track)</option>
+              </select>
+            </div>
+            <span class="input-hint">Which video layer gets cinematic animations. SRT is optional; without SRT, existing clip timing is preserved.</span>
+          </div>
+
+          <div id="cinematicPanel" style="display: none;">
+          <div class="feature-grid two-col">
+            <div class="input-group">
+              <label class="input-label">Animation Style</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="animationType" onchange="toggleCustomAnimationMix()">
+                  <option value="anime">ANIME (Zoom 40↔80% + Scroll, cycles)</option>
+                  <option value="mixed-ultra">Ultra Random (All Effects)</option>
+                  <option value="ken-burns">Ken Burns (Zoom + Pan)</option>
+                  <option value="custom-mix" selected>Custom Mix (25 Motion Effects — Smart Mix C)</option>
+                  <option value="slow-zoom-in">Slow Zoom In</option>
+                  <option value="slow-zoom-out">Slow Zoom Out</option>
+                  <option value="zoom-out-wide">Zoom Out Wide (Dramatic Reveal)</option>
+                  <option value="drift">Cinematic Drift</option>
+                  <option value="push">Push Zoom In</option>
+                  <option value="pull">Pull Zoom Out</option>
+                  <option value="breathe">Breathe Pulse</option>
+                  <option value="pan-only">Pan Only — No Zoom (8 Directions, Fast Entry)</option>
+                  <option value="slide-in-out">Slide In + Out — Vertical Only (Top↕Bottom, Smooth, 80% Scale)</option>
+                  <option value="none">No Animation</option>
+                </select>
+              </div>
+              <span class="input-hint">Choose a fixed style for manual animation; avoid Ultra Random for consistent results</span>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Animation Intensity</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="animationIntensity">
+                  <option value="subtle" selected>Subtle</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="strong">Strong</option>
+                  <option value="dramatic">Dramatic</option>
+                </select>
+              </div>
+              <span class="input-hint">Controls animation strength</span>
+            </div>
+          </div>
+
+          <div id="cinematicMixPanel" class="input-group" style="display:block; margin-top:0.85rem; padding:0.9rem; border:1px solid var(--border-color, rgba(255,255,255,.12)); border-radius:12px;">
+            <label class="input-label">Cinematic Motion Library — 25 Effects / Smart Mix C</label>
+            <div class="feature-grid two-col" style="gap:0.55rem 1rem; margin-bottom:0.8rem;">
+              <div class="input-group" style="margin:0;">
+                <label class="input-label">Combination Mode</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="autoMixRandom">
+                    <option value="smart" selected>Smart Mix C — balance all 5 groups</option>
+                    <option value="manual">Manual — combine all checked effects</option>
+                  </select>
+                </div>
+              </div>
+              <div class="input-group" style="margin:0;">
+                <label class="input-label">Effects per image</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="customMixEffectCount">
+                    <option value="random" selected>Random 3–4 effects</option>
+                    <option value="3">Exactly 3 effects</option>
+                    <option value="4">Exactly 4 effects</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="motion-library-group" style="margin-top:0.75rem;">
+              <div class="input-label" style="margin-bottom:0.45rem;">Camera Zoom</div>
+              <div class="feature-grid two-col" style="gap:0.55rem 1rem;">
+                <label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="gentle-zoom-in" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Gentle Zoom In</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="gentle-zoom-out" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Gentle Zoom Out</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="micro-zoom" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Micro Zoom</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="slow-push-pull" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Slow Push Pull</span>
+                </label>
+              </div>
+            </div><div class="motion-library-group" style="margin-top:0.75rem;">
+              <div class="input-label" style="margin-bottom:0.45rem;">Camera Pan</div>
+              <div class="feature-grid two-col" style="gap:0.55rem 1rem;">
+                <label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="horizontal-glide" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Horizontal Glide</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="vertical-rise" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Vertical Rise</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="diagonal-drift" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Diagonal Drift</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="reverse-glide" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Reverse Glide</span>
+                </label>
+              </div>
+            </div><div class="motion-library-group" style="margin-top:0.75rem;">
+              <div class="input-label" style="margin-bottom:0.45rem;">Cinematic Camera</div>
+              <div class="feature-grid two-col" style="gap:0.55rem 1rem;">
+                <label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="cinematic-drift" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Cinematic Drift</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="floating-camera" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Floating Camera</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="gentle-tilt" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Gentle Tilt</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="smooth-reveal" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Smooth Reveal</span>
+                </label>
+              </div>
+            </div><div class="motion-library-group" style="margin-top:0.75rem;">
+              <div class="input-label" style="margin-bottom:0.45rem;">Emotional Movement</div>
+              <div class="feature-grid two-col" style="gap:0.55rem 1rem;">
+                <label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="breathe-pulse" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Breathe Pulse</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="slow-heartbeat" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Slow Heartbeat</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="emotional-push" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Emotional Push</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="gentle-retreat" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Gentle Retreat</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="soft-sway" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Soft Sway</span>
+                </label>
+              </div>
+            </div><div class="motion-library-group" style="margin-top:0.75rem;">
+              <div class="input-label" style="margin-bottom:0.45rem;">Advanced Movement</div>
+              <div class="feature-grid two-col" style="gap:0.55rem 1rem;">
+                <label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="diagonal-zoom" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Diagonal Zoom</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="corner-to-center" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Corner to Center</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="center-to-corner" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Center to Corner</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="slow-arc" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Slow Arc</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="focus-drift" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Focus Drift</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="zoom-tilt" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Zoom + Tilt</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="pan-breathe" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Pan + Breathe</span>
+                </label><label class="checkbox-premium">
+                  <input class="cinematic-mix-effect" type="checkbox" value="cinematic-flow" checked>
+                  <span class="checkmark"></span><span class="checkbox-label">Cinematic Flow</span>
+                </label>
+              </div>
+            </div>
+            <span class="input-hint">Smart Mix selects one motion from Camera Zoom and 2–3 other motion groups for each image. It balances effect usage, avoids nearby repeated combinations, and merges all motion into shared keyframe channels.</span>
+          </div>
+
+          <div class="alert alert-info" style="margin-top:0.75rem;">
+            <span>Smart Mix C does not use SRT. It animates every confirmed image clip using its existing timeline duration and changes only motion keyframes.</span>
+          </div>
+
+          <div class="feature-grid two-col">
+            <div class="input-group">
+              <label class="input-label">Static Clips</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="staticClipsPercent">
+                  <option value="0" selected>0% - All animated</option>
+                  <option value="10">10% - Occasional static</option>
+                  <option value="15">15%</option>
+                  <option value="20">20% - More static</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Rotation Chance</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="rotationChance">
+                  <option value="0" selected>0% - No rotation</option>
+                  <option value="20">20% - Light rotation</option>
+                  <option value="40">40%</option>
+                  <option value="60">60% - Heavy rotation</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox-premium">
+            <input type="checkbox" id="speedToFitToggle">
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Speed to Fit — only used when SRT synchronization is enabled</span>
+          </label>
+          <span class="input-hint">When ticked, videos are never trimmed: the whole clip plays faster or slower so it fits the SRT timing exactly. Images are unaffected.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transitions Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">5</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Transition Automation</h2>
+              <span class="section-subtitle">Copy and randomize transitions</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="transitionToggle" onchange="toggleFeature('transition')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div id="transitionPanel" style="display: none;">
+            <div class="feature-grid two-col">
+              <div class="input-group">
+                <label class="input-label">Source Clips Count</label>
+                <input type="number" class="premium-input" id="transitionSourceCount" value="5" min="1" max="50">
+                <span class="input-hint">First X clips with transitions to copy</span>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">Random Coverage</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="transitionCoverage">
+                    <option value="10">10%</option>
+                    <option value="20">20%</option>
+                    <option value="30">30%</option>
+                    <option value="40">40%</option>
+                    <option value="50">50% - Half clips</option>
+                    <option value="60">60%</option>
+                    <option value="70" selected>70% - Most clips</option>
+                    <option value="80">80%</option>
+                    <option value="90">90%</option>
+                    <option value="100">100% - All clips</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-premium">
+              <input type="checkbox" id="addTransitionSound" onchange="toggleTransitionSound()">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Add sound effects at transitions</span>
+            </label>
+
+            <div class="input-group nested" id="transitionSoundOptions" style="display: none;">
+              <label class="input-label">Sound Source Track</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="transitionSoundTrackSelect">
+                  <option value="">Select audio track...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="transitionDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+              </svg>
+            </div>
+            <span class="empty-title">Feature Disabled</span>
+            <span class="empty-subtitle">Enable transitions to configure settings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sound Effects Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">6</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Sound Effect Repositioning</h2>
+              <span class="section-subtitle">Precisely position audio elements</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="soundToggle" onchange="toggleFeature('sound')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div id="soundPanel" style="display: none;">
+            <div class="input-group">
+              <label class="input-label">Audio Track</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="audioTrackSelect">
+                  <option value="">Select track...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Timestamps with Duration</label>
+              <div class="textarea-wrapper">
+                <textarea class="premium-textarea" id="soundTimestamps"
+                  placeholder="00:00:05,000 --> 00:00:08,000&#10;00:00:12,500 --> 00:00:15,000&#10;00:00:20,000 --> 00:00:23,500"
+                  rows="4"></textarea>
+              </div>
+              <span class="input-hint">Format: START --> END (sound will be trimmed)</span>
+            </div>
+          </div>
+
+          <div id="soundDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              </svg>
+            </div>
+            <span class="empty-title">Feature Disabled</span>
+            <span class="empty-subtitle">Enable sound effects to configure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Text Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">7</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Reference Text Cloning</h2>
+              <span class="section-subtitle">Clone text layers with timestamps</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="textToggle" onchange="toggleFeature('text')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div id="textPanel" style="display: none;">
+            <div class="input-group">
+              <label class="input-label">Reference Text</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="refTextSelect">
+                  <option value="">Select text layer...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Bulk Timestamps + Content</label>
+              <div class="textarea-wrapper">
+                <textarea class="premium-textarea" id="refTextBulk"
+                  placeholder="00:00:05,000 --> 00:00:08,000 | Chapter 1: Introduction&#10;00:00:15,000 --> 00:00:18,000 | Key Concept&#10;00:00:25,000 --> 00:00:28,000 | Summary"
+                  rows="4"></textarea>
+              </div>
+              <span class="input-hint">Format: START --> END | Text content</span>
+            </div>
+          </div>
+
+          <div id="textDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </div>
+            <span class="empty-title">Feature Disabled</span>
+            <span class="empty-subtitle">Enable text cloning to configure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock Layer Sync Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">8</div>
+            <div class="section-title-content">
+              <h2 class="section-title">Stock Layer Sync</h2>
+              <span class="section-subtitle">Sync stock images/videos on separate layer</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="stockLayerToggle" onchange="toggleFeature('stockLayer')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div id="stockLayerPanel" style="display: none;">
+
+            <div class="input-group">
+              <label class="input-label">Select Stock Layer (Track)</label>
+              <div class="input-group-flex">
+                <div class="select-wrapper flex-1">
+                  <select class="premium-select" id="stockLayerTrackSelect">
+                    <option value="">Select a track...</option>
+                  </select>
+                </div>
+                <button class="btn-icon" onclick="populateStockLayerTracks()" title="Refresh Tracks">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+              </div>
+              <span class="input-hint">Choose the track/layer where your stock clips are placed</span>
+            </div>
+
+            <div class="stock-layer-info" id="stockLayerInfo" style="display:none;">
+              <div class="stock-layer-stat">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                <span id="stockLayerClipCount">0 clips</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Stock Layer SRT Timing</label>
+              <div class="textarea-wrapper">
+                <textarea class="premium-textarea" id="stockLayerSRT"
+                  placeholder="Paste SRT timing for stock clips:&#10;&#10;1&#10;00:00:05,000 --> 00:00:10,000&#10;&#10;2&#10;00:00:15,000 --> 00:00:20,000&#10;&#10;3&#10;00:00:30,000 --> 00:00:35,000"
+                  rows="5"></textarea>
+              </div>
+              <span class="input-hint">Each SRT entry = one stock clip positioned at that time</span>
+            </div>
+
+            <div class="stock-layer-status" id="stockLayerStatus"></div>
+
+            <div class="feature-grid two-col">
+              <div class="input-group">
+                <label class="input-label">Animation</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="stockLayerAnimType">
+                    <option value="none">No Animation</option>
+                    <option value="anime">ANIME (Zoom + Scroll)</option>
+                    <option value="slow-zoom-in">Slow Zoom In</option>
+                    <option value="slow-zoom-out">Slow Zoom Out</option>
+                    <option value="ken-burns" selected>Ken Burns</option>
+                    <option value="drift">Drift</option>
+                    <option value="breathe">Breathe</option>
+                    <option value="mixed-ultra">Mixed (Random)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Intensity</label>
+                <div class="select-wrapper">
+                  <select class="premium-select" id="stockLayerIntensity">
+                    <option value="subtle">Subtle</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="strong">Strong</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stockLayerDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <polyline points="8 21 12 17 16 21"></polyline>
+                <line x1="12" y1="7" x2="12" y2="13"></line>
+                <line x1="9" y1="10" x2="15" y2="10"></line>
+              </svg>
+            </div>
+            <span class="empty-title">Feature Disabled</span>
+            <span class="empty-subtitle">Enable to sync stock clips with separate SRT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BG Layer Randomizer Section -->
+      <div class="glass-card feature-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="step-badge large">9</div>
+            <div class="section-title-content">
+              <h2 class="section-title">BG Layer Randomizer</h2>
+              <span class="section-subtitle">Randomly fill timestamps with BG clips</span>
+            </div>
+          </div>
+          <label class="premium-toggle">
+            <input type="checkbox" id="bgRandomizerToggle" onchange="toggleFeature('bgRandomizer')">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Enable</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div id="bgRandomizerPanel" style="display: none;">
+
+            <div class="input-group">
+              <label class="input-label">BG Source Track (3-4 clips to pick from)</label>
+              <div class="input-group-flex">
+                <div class="select-wrapper flex-1">
+                  <select class="premium-select" id="bgSourceTrackSelect">
+                    <option value="">Select BG source track...</option>
+                  </select>
+                </div>
+                <button class="btn-icon" onclick="populateBGTracks()" title="Refresh Tracks">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+              </div>
+              <span class="input-hint">Track with your 3-4 BG clips that will be randomly cloned</span>
+            </div>
+
+            <div class="bg-source-info" id="bgSourceInfo" style="display:none;">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span id="bgSourceClipCount">0 source clips</span>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Target SRT Timing</label>
+              <div class="select-wrapper" style="margin-bottom:0.5rem;">
+                <select class="premium-select" id="bgSRTSource" onchange="onBGSRTSourceChange()">
+                  <option value="stockLayer">Use Stock Layer SRT (same timestamps)</option>
+                  <option value="mainSRT">Use Main SRT (same as primary clips)</option>
+                  <option value="custom">Custom SRT (paste below)</option>
+                </select>
+              </div>
+              <div id="bgCustomSRTSection" style="display:none;">
+                <div class="textarea-wrapper">
+                  <textarea class="premium-textarea" id="bgCustomSRT"
+                    placeholder="Paste SRT timing for BG placement:&#10;&#10;1&#10;00:00:05,000 --> 00:00:10,000&#10;&#10;2&#10;00:00:15,000 --> 00:00:20,000"
+                    rows="4"></textarea>
+                </div>
+              </div>
+              <span class="input-hint">Where should BG clips be placed? Randomly picks from source for each timestamp.</span>
+            </div>
+
+            <div class="bg-preview" id="bgPreview"></div>
+
+          </div>
+
+          <div id="bgRandomizerDisabled" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+                <path d="M12 4v16"></path>
+              </svg>
+            </div>
+            <span class="empty-title">Feature Disabled</span>
+            <span class="empty-subtitle">Enable to randomly fill BG clips at timestamps</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar - Actions & Logs -->
+    <aside class="sidebar right-sidebar">
+      <!-- Process Section - Always visible at top -->
+      <div class="process-section" id="processSection">
+        <div class="section-label">Step 4: Process</div>
+        <!-- Progress Bar -->
+        <div class="process-progress" id="processProgress" style="display: none;">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="processProgressBar"></div>
+          </div>
+          <span class="progress-text" id="processProgressText">0/0 clips</span>
+        </div>
+
+        <button class="btn-process-premium" id="processBtn" onclick="processProject()">
+          <div class="btn-process-content">
+            <div class="btn-process-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+            <div class="btn-process-text">
+              <span class="btn-process-title">Process Project</span>
+              <span class="btn-process-subtitle" id="processBtnSubtitle">Start automation</span>
+            </div>
+          </div>
+          <div class="btn-process-glow"></div>
+        </button>
+
+        <!-- Clear Cache & Reload Button -->
+        <button class="btn-clear-cache" id="clearCacheBtn" onclick="clearCacheAndReload()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Clear Cache & Reload Project</span>
+        </button>
+
+        <!-- Export SRT Button -->
+        <button class="btn-export-srt" id="exportSrtBtn" onclick="openExportSrtModal()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export SRT from Text Layers</span>
+        </button>
+      </div>
+
+      <!-- Export SRT Modal -->
+      <div id="exportSrtModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content premium" style="max-width:520px;">
+          <div class="modal-header">
+            <h3>Export SRT from Text Layers</h3>
+            <button class="modal-close" onclick="closeExportSrtModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p style="color:var(--text-secondary);font-size:0.875rem;margin-bottom:0.75rem;">
+              Select a text layer to extract subtitles in SRT format from its timestamps and content.
+            </p>
+
+            <div class="input-group">
+              <label class="input-label">Text Layer</label>
+              <div class="select-wrapper">
+                <select class="premium-select" id="exportSrtTrackSelect" onchange="previewExportSrt()">
+                  <option value="">Select a text track...</option>
+                </select>
+              </div>
+              <span class="input-hint" id="exportSrtTrackInfo"></span>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Preview</label>
+              <div class="textarea-wrapper">
+                <textarea class="premium-textarea" id="exportSrtPreview" rows="8" readonly placeholder="Select a text layer to preview SRT..."></textarea>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn-outline" onclick="closeExportSrtModal()">Cancel</button>
+              <button class="btn-outline" onclick="copyExportSrtToClipboard()">Copy to Clipboard</button>
+              <button class="btn-gradient" onclick="downloadExportSrt()">Download .srt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Panel - Shows after processing -->
+      <div class="results-panel-new" id="resultsPanel" style="display: none;">
+        <div class="results-header">
+          <div class="results-icon success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div class="results-info">
+            <span class="results-title">Processing Complete!</span>
+            <span class="results-subtitle">Your project is ready</span>
+          </div>
+        </div>
+        
+        <div class="results-stats-grid" id="resultsStatsGrid">
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultClips">0</span>
+            <span class="result-stat-label">Clips</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultAnimations">0</span>
+            <span class="result-stat-label">Animations</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultTransitions">0</span>
+            <span class="result-stat-label">Transitions</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultSound">0</span>
+            <span class="result-stat-label">Sound FX</span>
+          </div>
+        </div>
+
+        <button class="btn-save-capcut" id="saveBtn" onclick="saveProject()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>Save to CapCut Project</span>
+        </button>
+        
+        <div class="backup-notice">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Backup created automatically</span>
+        </div>
+      </div>
+
+      <!-- Activity Log - Fixed height at bottom -->
+      <div class="log-panel">
+        <div class="log-panel-header">
+          <div class="log-panel-title">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Activity Log</span>
+          </div>
+          <button class="btn-clear-log" onclick="clearLog()" title="Clear logs">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="log-panel-content" id="progressLog">
+          <div class="log-entry info">
+            <span class="log-time">--:--:--</span>
+            <span class="log-message">Ready to process. Select a project to begin.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Password Modal -->
+  <div id="passwordModal" class="modal-overlay" style="display: none;">
+    <div class="modal-glass">
+      <div class="modal-header">
+        <div class="modal-icon locked">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3 class="modal-title">Feature Locked</h3>
+        <p class="modal-subtitle">Enter password to unlock this premium feature</p>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <input type="password" class="premium-input" id="featurePassword" placeholder="Enter Password">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closePasswordModal()">Cancel</button>
+        <button class="btn-gradient" onclick="unlockFeature()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="apiKeyModal" class="modal-overlay" style="display: none;">
+    <div class="modal-glass">
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+        </div>
+        <h3 class="modal-title">Set API Key</h3>
+        <p class="modal-subtitle">Enter your Elevenlabs API key</p>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <input type="password" class="premium-input" id="apiKeyInput" placeholder="sk-...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeApiKeyModal()">Cancel</button>
+        <button class="btn-gradient" onclick="saveApiKeyFromModal()">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Update Modal -->
+  <div id="updateModal" class="modal-overlay" style="display: none;">
+    <div class="modal-glass modal-wide">
+      <div class="modal-header">
+        <div class="modal-icon update">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2v6h-6"></path>
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+            <path d="M3 22v-6h6"></path>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+          </svg>
+        </div>
+        <h3 class="modal-title" id="updateModalTitle">Update Available</h3>
+        <p class="modal-subtitle" id="updateModalSubtitle">A new version is ready</p>
+      </div>
+      <div class="modal-body">
+        <div class="update-version-info">
+          <div class="update-version-row">
+            <span class="update-label">Current:</span>
+            <span class="update-value" id="updateCurrentVersion">-</span>
+          </div>
+          <div class="update-version-row">
+            <span class="update-label">Latest:</span>
+            <span class="update-value highlight" id="updateLatestVersion">-</span>
+          </div>
+        </div>
+        <div class="update-notes" id="updateNotes" style="display: none;">
+          <label class="input-label">Release Notes:</label>
+          <div class="update-notes-content" id="updateNotesContent"></div>
+        </div>
+        <div class="update-progress" id="updateProgress" style="display: none;">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="updateProgressBar"></div>
+          </div>
+          <span class="progress-text" id="updateProgressText">Downloading...</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeUpdateModal()">Close</button>
+        <button class="btn-gradient" id="updateActionBtn" onclick="startUpdateDownload()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download & Install
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="random-frames.js"></script>
+  <script src="random-backgrounds.js"></script>
+  <script src="renderer.js"></script>
+  <script src="random-frames-ui.js"></script>
+  <script src="random-backgrounds-ui.js"></script>
+</body>
+
+</html>

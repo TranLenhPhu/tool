@@ -1,0 +1,1 @@
+Mac par old-version jaisa proven save behavior (scale auto-change fix)

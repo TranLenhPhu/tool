@@ -1,0 +1,19 @@
+node_modules/
+dist/
+release-builds/
+*.bak_*
+.claude/
+package-lock.json
+cloudflare-config.yml
+.DS_Store
+
+# Root me galti se aayi purani app files ignore karo (asli files app/ me hain)
+/index.html
+/main.js
+/preload.js
+/renderer.js
+/styles.css
+/package.json
+/HOW_TO_BUILD_MAC.txt
+/run_app.bat
+/run_app_mac.command
